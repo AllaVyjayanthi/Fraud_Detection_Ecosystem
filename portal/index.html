@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection Ecosystem - ICP Chain</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800&display=swap");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background-color: #0b0f19;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(11, 15, 25, 0.98)),
+                        radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.15), transparent 40%),
+                        radial-gradient(circle at 20% 80%, rgba(20, 184, 166, 0.15), transparent 40%);
+            padding-left: 8%;
+            padding-right: 8%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.35);
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.5px;
+            color: #f8fafc;
+        }
+
+        nav {
+            text-align: right;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+        .row {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 0;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .col-left {
+            flex: 1.2;
+            min-width: 320px;
+        }
+
+        .badge-chain {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 58px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.hero-desc {
+            color: #94a3b8;
+            font-size: 17px;
+            line-height: 1.6;
+            max-width: 500px;
+            margin-bottom: 35px;
+        }
+
+        .system-status {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .status-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(30, 41, 59, 0.7);
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22c55e;
+        }
+
+        .col-right {
+            flex: 1;
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 240px;
+            min-height: 300px;
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 30px 24px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(56, 189, 248, 0.5);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 18px;
+        }
+
+        .card-1 {
+            background: linear-gradient(160deg, #134e4a 0%, #0f172a 100%);
+        }
+        .card-1 .card-icon {
+            background: rgba(20, 184, 166, 0.2);
+            color: #2dd4bf;
+        }
+
+        .card-2 {
+            background: linear-gradient(160deg, #312e81 0%, #0f172a 100%);
+        }
+        .card-2 .card-icon {
+            background: rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+        }
+
+        h5 {
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 700;
+            text-transform: capitalize;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .btn-check {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 12px 0;
+            background: #ffffff;
+            color: #0f172a;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-check:hover {
+            background: #38bdf8;
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .footer {
+            padding: 25px 0;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation bar -->
+        <div class="navbar">
+            <div class="logo-group">
+                <div class="logo-badge">⚡</div>
+                <div class="logo-text">FraudGuard.ICP</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://github.com" target="_blank">github</a></li>
+                    <li><a href="#" onclick="alert('Research Paper: Fraud Detection Ecosystem Using ML on ICP Chain'); return false;">Paper</a></li>
+                    <li><a href="https://linkedin.com" target="_blank">Linked In</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Main Hero Section -->
+        <div class="row">
+            <div class="col-left">
+                <div class="badge-chain">Internet Computer Protocol</div>
+                <h1>Fraud Detection<br>Ecosystem</h1>
+                <p class="hero-desc">
+                    Decentralized AI-driven security framework. Powered by Machine Learning classifiers deployed with high reliability and cryptographic security.
+                </p>
+
+                <div class="system-status">
+                    <div class="status-pill">
+                        <span class="status-dot"></span>
+                        <span>Canister Node: Online</span>
+                    </div>
+                    <div class="status-pill">
+                        <span style="color: #38bdf8;">⚡</span>
+                        <span>Tera Cycles: Active</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two action cards matching Figure 6.2 -->
+            <div class="col-right">
+                <!-- Card 1: Fake News Detector -->
+                <div class="card card-1">
+                    <div>
+                        <div class="card-icon">📰</div>
+                        <h5>Fake News</h5>
+                        <p>Evaluate articles and headlines using Passive-Aggressive NLP Vectorization algorithms.</p>
+                    </div>
+                    <a href="http://127.0.0.1:5000" target="_blank" class="btn-check">Check (Port 5000)</a>
+                </div>
+
+                <!-- Card 2: Fake Credit Card Detector -->
+                <div class="card card-2">
+                    <div>
+                        <div class="card-icon">💳</div>
+                        <h5>Fake Credits</h5>
+                        <p>Analyze banking transactions and detect fraudulent money movements using Decision Tree classifiers.</p>
+                    </div>
+                    <a href="http://localhost:8501" target="_blank" class="btn-check">Check (Port 8501)</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Final Year MCA Project &bull; Ashoka Women's Engineering College &bull; JNTUA Anantapur
+        </div>
+    </div>
+</body>
+</html>

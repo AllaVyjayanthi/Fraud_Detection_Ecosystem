@@ -1,0 +1,27 @@
+{
+  "canisters": {
+    "fraud_detection_ecosystem": {
+      "main": "main.mo",
+      "type": "motoko"
+    },
+    "fraud_detection_assets": {
+      "dependencies": [
+        "fraud_detection_ecosystem"
+      ],
+      "frontend": {
+        "entrypoint": "../portal/index.html"
+      },
+      "source": [
+        "../portal"
+      ],
+      "type": "assets"
+    }
+  },
+  "defaults": {
+    "build": {
+      "args": "",
+      "packtool": ""
+    }
+  },
+  "version": 1
+}
